@@ -139,7 +139,7 @@ public class PokerLogic {
     }
     public static void addPlayers() {
         players.add(new PlayerUser(10000, "USER"));
-        user = players.get(0);
+        user = players.getFirst();
         for (int i = 1; i <= 4; i++) {
             String iString = Integer.toString(i);
             players.add(new PlayerBot(10000, "BOT" + iString));

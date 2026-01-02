@@ -16,7 +16,7 @@ public class WinLogic {
     static List<Player> sameHand = null;
 
     public static Player winStart(List<Player> remainingPlayers, List<Cards> cards) {
-        if (remainingPlayers.size() == 1) return remainingPlayers.get(0);
+        if (remainingPlayers.size() == 1) return remainingPlayers.getFirst();
 
         getHandValues(remainingPlayers, cards); //get hand values in ascending order to prioritize higher hands with higher value
         //get highest hand
@@ -349,7 +349,7 @@ public class WinLogic {
                 }
             }
             Collections.sort(straightEnd);
-            if (hasStraight) highestRank = straightEnd.get(straightEnd.size() - 1);
+            if (hasStraight) highestRank = straightEnd.getLast();
 
             if (hasStraight && highestRank == highestAscendCard) {
                 handValues.computeIfAbsent(highestRank, k -> new ArrayList<>()).add(player);
@@ -469,7 +469,7 @@ public class WinLogic {
 
 
                 if (pairs.size() >= 2) {
-                    int highest = pairs.get(0);
+                    int highest = pairs.getFirst();
                     for(int i=1; i<pairs.size(); i++) highest = Math.max(highest, pairs.get(i));
                     highPairRank = highest;
                     hasTwoPair = true;
@@ -611,7 +611,7 @@ public class WinLogic {
                 tempHighest = Math.max(curr, tempHighest);
             }
 
-            int firstCardRank = getIndex(player.getHand().get(0).rank());
+            int firstCardRank = getIndex(player.getHand().getFirst().rank());
             int secondCardRank = getIndex(player.getHand().get(1).rank());
             tempHighest = Math.max(firstCardRank, secondCardRank);
 
